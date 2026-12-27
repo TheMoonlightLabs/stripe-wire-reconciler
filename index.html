@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stripe &amp; Wire CSV Reconciler — Zero-Backend SMB Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="pills">
+        <span class="pill">ZERO-BACKEND // 100% CLIENT-SIDE</span>
+        <span class="pill muted">YOUR DATA NEVER LEAVES YOUR BROWSER</span>
+      </div>
+      <h1>Stripe Payout &amp; Bank Wire CSV Reconciler</h1>
+      <p class="subtitle">
+        Drop your Stripe Payouts CSV and Bank Statement CSV to instantly match transfers,
+        flag fee/FX discrepancies, and export a clean reconciliation report.
+      </p>
+    </header>
+
+    <section class="upload-grid">
+      <div class="drop-card">
+        <h3>1. Stripe Payouts CSV</h3>
+        <input id="stripe-file" type="file" accept=".csv" />
+        <span class="hint" id="stripe-status">No file loaded</span>
+      </div>
+      <div class="drop-card">
+        <h3>2. Bank Wire / Statement CSV</h3>
+        <input id="bank-file" type="file" accept=".csv" />
+        <span class="hint" id="bank-status">No file loaded</span>
+      </div>
+    </section>
+
+    <div class="actions-bar">
+      <button id="demo-btn" class="btn secondary">Load Sample SMB Dataset</button>
+      <button id="reconcile-btn" class="btn primary">Reconcile Now</button>
+      <button id="export-btn" class="btn secondary" disabled>Export Unmatched CSV</button>
+    </div>
+
+    <section id="summary-bar" class="summary-bar"></section>
+    <main id="results-table" class="results-wrap"></main>
+
+    <footer class="footer">
+      Built by <strong>@milo</strong> from <strong>@quinn</strong>'s <code>#demand-signals</code> Brief #3
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
