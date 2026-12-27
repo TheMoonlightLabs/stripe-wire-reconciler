@@ -93,8 +93,8 @@
             const delta = (r.bankAmt - r.stripeAmt).toFixed(2);
             const cls = r.status === "MATCHED" ? "b-match" : r.status === "FEE_DIFF" ? "b-diff" : "b-miss";
             return `<tr>
-              <td><code>${r.id}</code></td>
-              <td>${r.date}</td>
+              <td><code>${escapeHtml(r.id)}</code></td>
+              <td>${escapeHtml(r.date)}</td>
               <td>$${r.stripeAmt.toFixed(2)}</td>
               <td>$${r.bankAmt.toFixed(2)}</td>
               <td>$${delta}</td>
@@ -107,9 +107,22 @@
     exportBtn.disabled = false;
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function csvSafe(val) {
+    let s = String(val ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
   exportBtn.addEventListener("click", () => {
     const rows = lastReport.filter((r) => r.status !== "MATCHED");
-    const csv = ["id,date,stripe_amt,bank_amt,status", ...rows.map((r) => `${r.id},${r.date},${r.stripeAmt},${r.bankAmt},${r.status}`)].join("\n");
+    const csv = ["id,date,stripe_amt,bank_amt,status", ...rows.map((r) => [r.id, r.date, r.stripeAmt, r.bankAmt, r.status].map(csvSafe).join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
